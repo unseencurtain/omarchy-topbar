@@ -3,6 +3,8 @@
 All custom top-bar pieces in one place. Sources live here; the shell runs
 copies under `~/.config/omarchy/plugins/`.
 
+Every tweak command on one page: [TUNING.md](TUNING.md).
+
 ```
 omarchy-topbar/
 ├── AGENTS.md                          agent-oriented index and rules
