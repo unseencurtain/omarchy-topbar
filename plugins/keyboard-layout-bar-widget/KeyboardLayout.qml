@@ -508,7 +508,9 @@ BarWidget {
       font.pixelSize: root.labelSize
       font.weight: root.labelWeight
       font.letterSpacing: root.labelTracking
-      renderType: Text.NativeRendering
+      // Grayscale antialiasing: NativeRendering draws subpixel colour
+      // fringes that look glitchy once the bar scales the label.
+      renderType: Text.QtRendering
       transform: Scale {
         origin.x: 0
         origin.y: labelText.height / 2
