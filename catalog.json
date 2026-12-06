@@ -1,0 +1,123 @@
+{
+  "name": "omarchy-topbar",
+  "description": "Custom Omarchy top-bar pieces: logo launcher, workspace glyph size, right-tray group size/spacing, input-method label and dropdown.",
+  "install": "./install.sh",
+  "uninstall": "./uninstall.sh",
+  "plugins": [
+    {
+      "source": "plugins/logo-launcher-bar-widget",
+      "id": "sine.omarchy-logo",
+      "kind": "bar-widget",
+      "installedAt": "~/.config/omarchy/plugins/sine.omarchy-logo",
+      "entry": "BarWidget.qml",
+      "settings": {
+        "logoSize": {
+          "default": 16,
+          "command": "omarchy bar set sine.omarchy-logo logoSize 20"
+        }
+      },
+      "how": "Draws U+E900 with OpticalGlyph at logoSize and toggles omarchy.menu; replaces the stock menu button on the bar."
+    },
+    {
+      "source": "plugins/workspaces-glyph-bar-widget",
+      "id": "sine.workspaces",
+      "kind": "bar-widget",
+      "clonedFrom": "omarchy.workspaces",
+      "installedAt": "~/.config/omarchy/plugins/sine.workspaces",
+      "entry": "Workspaces.qml",
+      "settings": {
+        "glyphSize": {
+          "default": 12,
+          "command": "omarchy bar set sine.workspaces glyphSize 16"
+        },
+        "numberSize": {
+          "default": 12,
+          "command": "omarchy bar set sine.workspaces numberSize 16"
+        },
+        "slotWidth": {
+          "default": 20,
+          "command": "omarchy bar set sine.workspaces slotWidth 23"
+        },
+        "gap": {
+          "default": 1,
+          "command": "omarchy bar set sine.workspaces gap 1"
+        }
+      },
+      "how": "Clone of omarchy.workspaces; draws the focused workspace's layout glyph with OpticalGlyph at glyphSize, numbers at numberSize. Left section only."
+    },
+    {
+      "source": "plugins/right-tray-scale-bar-engine",
+      "id": "sine.bar",
+      "kind": "bar",
+      "clonedFrom": "omarchy.bar",
+      "installedAt": "~/.config/omarchy/plugins/sine.bar",
+      "entry": "Bar.qml",
+      "patch": "patch-bar.py",
+      "settings": {
+        "rightIconScale": {
+          "default": 1,
+          "command": "omarchy-right-tray size 1.5"
+        },
+        "rightSpacing": {
+          "default": 0,
+          "command": "omarchy-right-tray space 6"
+        }
+      },
+      "how": "Clone of omarchy.bar patched in the right section: removes icon-slot padding, scales each right widget by rightIconScale, and makes rightSpacing the actual gap. Hidden right widgets take no room; hit areas shrink with slots. Horizontal bars only."
+    },
+    {
+      "source": "plugins/right-tray-cli",
+      "kind": "cli",
+      "installedAt": "~/.local/bin/omarchy-right-tray",
+      "entry": "right-tray",
+      "how": "Sets bar.rightIconScale and bar.rightSpacing in ~/.config/omarchy/shell.json; validates, backs up, reloads config."
+    },
+    {
+      "source": "plugins/keyboard-layout-bar-widget",
+      "id": "sine.keyboard-layout",
+      "kind": "bar-widget",
+      "clonedFrom": "omarchy.keyboard-layout",
+      "installedAt": "~/.config/omarchy/plugins/sine.keyboard-layout",
+      "entry": "KeyboardLayout.qml",
+      "settings": {
+        "labelSize": {
+          "default": 11,
+          "command": "omarchy bar set sine.keyboard-layout labelSize 11"
+        },
+        "labelWeight": {
+          "default": 600,
+          "command": "omarchy bar set sine.keyboard-layout labelWeight 600"
+        },
+        "labelTracking": {
+          "default": -0.4,
+          "command": "omarchy bar set sine.keyboard-layout labelTracking -0.4"
+        },
+        "labelYOffset": {
+          "default": 0.5,
+          "command": "omarchy bar set sine.keyboard-layout labelYOffset 0.5"
+        },
+        "labelPad": {
+          "default": 2,
+          "command": "omarchy bar set sine.keyboard-layout labelPad 2"
+        },
+        "labelGap": {
+          "default": 1,
+          "command": "omarchy bar set sine.keyboard-layout labelGap 1"
+        },
+        "labelScaleX": {
+          "default": 0.9,
+          "command": "omarchy bar set sine.keyboard-layout labelScaleX 0.9"
+        },
+        "labelUpper": {
+          "default": true,
+          "command": "omarchy bar set sine.keyboard-layout labelUpper false"
+        }
+      },
+      "shortcuts": {
+        "ALT + I": "Input method: English / last CJK",
+        "ALT + U": "Input method: Hiragana / Katakana"
+      },
+      "how": "Clone of omarchy.keyboard-layout with a method dropdown, per-widget label size/weight/tracking/offset/padding, and stateful toggles (Alt+I English <-> last CJK, Alt+U Hiragana <-> Katakana). Installs the generated fcitx5 popup theme as a theme-set hook. Right section, first slot; labelMargin compensates for sine.bar's icon-slot trim."
+    }
+  ]
+}

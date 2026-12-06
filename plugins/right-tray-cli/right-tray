@@ -1,0 +1,77 @@
+#!/bin/bash
+# Size and spacing for every icon in the bar's right section.
+#
+#   omarchy-right-tray size 1.5     # all right icons grow/shrink
+#   omarchy-right-tray space 8      # even gap between them
+#   omarchy-right-tray 1.5 8        # both
+#   omarchy-right-tray --show       # current values
+#   omarchy-right-tray --reset      # stock
+#
+# Size is a multiplier of the stock 12px icon target (1 = stock). Spacing is
+# extra pixels per visible slot, split on both sides. The two are independent.
+# Applies to everything in the right section, including widgets added later.
+
+set -euo pipefail
+
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/shell.json"
+
+current() {
+  jq -r --arg key "$1" --arg def "$2" '(.bar[$key] // $def) | tostring' "$CONFIG"
+}
+
+show() {
+  echo "size:    $(current rightIconScale 1)"
+  echo "spacing: $(current rightSpacing 0) px"
+}
+
+case "${1:-}" in
+--show)
+  show
+  exit 0
+  ;;
+--reset)
+  scale=1
+  spacing=0
+  ;;
+size)
+  [[ $# -eq 2 ]] || { echo "usage: omarchy-right-tray size <multiplier>" >&2; exit 1; }
+  scale="$2"
+  spacing="$(current rightSpacing 0)"
+  ;;
+space | spacing | gap)
+  [[ $# -eq 2 ]] || { echo "usage: omarchy-right-tray space <px>" >&2; exit 1; }
+  scale="$(current rightIconScale 1)"
+  spacing="$2"
+  ;;
+*)
+  scale="${1:-}"
+  spacing="${2:-0}"
+  [[ -n $scale ]] || { echo "usage: omarchy-right-tray [size <n> | space <px> | <size> <spacing> | --show | --reset]" >&2; exit 1; }
+  ;;
+esac
+
+[[ $scale =~ ^[0-9]+([.][0-9]+)?$ ]] || {
+  echo "size must be a number, e.g. 1.25" >&2
+  exit 1
+}
+[[ $spacing =~ ^[0-9]+([.][0-9]+)?$ ]] || {
+  echo "space must be a number of pixels, e.g. 4" >&2
+  exit 1
+}
+awk -v s="$scale" 'BEGIN { exit !(s > 0.2) }' || {
+  echo "size must be greater than 0.2" >&2
+  exit 1
+}
+
+backup="$CONFIG.bak.$(date +%Y%m%d-%H%M%S)"
+cp "$CONFIG" "$backup"
+
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+jq --arg s "$scale" --arg g "$spacing" \
+  '.bar.rightIconScale = $s | .bar.rightSpacing = $g' "$CONFIG" > "$tmp"
+jq -e . "$tmp" >/dev/null
+mv "$tmp" "$CONFIG"
+
+omarchy-shell shell reloadConfig >/dev/null 2>&1 || true
+echo "Right tray: size x$scale, $spacing px between icons."
