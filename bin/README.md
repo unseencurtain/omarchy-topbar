@@ -1,8 +1,8 @@
-# right-tray-cli
+# omarchy-right-tray
 
 Terminal control for the right-tray size and spacing patch.
 
-- Executable: `right-tray`
+- Executable: `bin/omarchy-right-tray`
 - Symlinked as: `~/.local/bin/omarchy-right-tray`
 - Writes: `~/.config/omarchy/shell.json` → `bar.rightIconScale`,
   `bar.rightSpacing`
@@ -22,5 +22,5 @@ omarchy-right-tray --reset
 - Both apply to every widget in the right section, including ones added later.
 - Every write backs up `shell.json` next to it and hot-reloads the shell.
 
-Requires the `sine.bar` patch from `right-tray-scale-bar-engine` to be active;
+Requires the `sine.bar` patch from `right-tray` to be active;
 without it the keys are stored but the stock bar ignores them.

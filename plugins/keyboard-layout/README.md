@@ -1,4 +1,4 @@
-# keyboard-layout-bar-widget
+# keyboard-layout
 
 Customisable input-method label and dropdown for the right tray.
 

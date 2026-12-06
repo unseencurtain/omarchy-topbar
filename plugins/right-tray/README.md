@@ -1,4 +1,4 @@
-# right-tray-scale-bar-engine
+# right-tray
 
 A user copy of Omarchy's bar with one patch: the right section gets a shared
 size and spacing, applied to every widget in that section.
@@ -39,7 +39,7 @@ Stored in `~/.config/omarchy/shell.json`:
 }
 ```
 
-Use `plugins/right-tray-cli/right-tray` to set them; it validates and backs up
+Use `bin/omarchy-right-tray` to set them; it validates and backs up
 the config.
 
 ## Refresh after an Omarchy update

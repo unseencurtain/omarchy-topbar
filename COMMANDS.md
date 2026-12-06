@@ -1,7 +1,8 @@
-# Tuning cheat sheet
+# Commands
 
-One page, every knob. All `omarchy bar set` / `omarchy-right-tray` changes
-apply live — no shell restart. Only editing QML needs `omarchy restart shell`.
+Every knob on one page. All `omarchy bar set` / `omarchy-right-tray` changes
+apply live — no shell restart. After editing a source file in this folder, run
+`./install.sh` once. Back to the overview: [README.md](README.md).
 
 Read one value:
 

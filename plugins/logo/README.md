@@ -1,4 +1,4 @@
-# logo-launcher-bar-widget
+# logo
 
 A bar widget that draws the Omarchy logo glyph at its own size and opens the
 real Omarchy menu.

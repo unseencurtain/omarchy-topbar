@@ -1,4 +1,4 @@
-# workspaces-glyph-bar-widget
+# workspaces
 
 A copy of Omarchy's workspace switcher with its own glyph and number sizes.
 
@@ -18,7 +18,7 @@ text empty for that slot and draws the glyph with `OpticalGlyph` at
 space between them.
 
 This affects the left section only. The right tray is handled by
-`right-tray-scale-bar-engine`.
+`right-tray`.
 
 ## Settings
 

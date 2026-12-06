@@ -5,7 +5,7 @@
   "uninstall": "./uninstall.sh",
   "plugins": [
     {
-      "source": "plugins/logo-launcher-bar-widget",
+      "source": "plugins/logo",
       "id": "sine.omarchy-logo",
       "kind": "bar-widget",
       "installedAt": "~/.config/omarchy/plugins/sine.omarchy-logo",
@@ -19,7 +19,7 @@
       "how": "Draws U+E900 with OpticalGlyph at logoSize and toggles omarchy.menu; replaces the stock menu button on the bar."
     },
     {
-      "source": "plugins/workspaces-glyph-bar-widget",
+      "source": "plugins/workspaces",
       "id": "sine.workspaces",
       "kind": "bar-widget",
       "clonedFrom": "omarchy.workspaces",
@@ -46,7 +46,7 @@
       "how": "Clone of omarchy.workspaces; draws the focused workspace's layout glyph with OpticalGlyph at glyphSize, numbers at numberSize. Left section only."
     },
     {
-      "source": "plugins/right-tray-scale-bar-engine",
+      "source": "plugins/right-tray",
       "id": "sine.bar",
       "kind": "bar",
       "clonedFrom": "omarchy.bar",
@@ -66,14 +66,14 @@
       "how": "Clone of omarchy.bar patched in the right section: removes icon-slot padding, scales each right widget by rightIconScale, and makes rightSpacing the actual gap. Hidden right widgets take no room; hit areas shrink with slots. Horizontal bars only."
     },
     {
-      "source": "plugins/right-tray-cli",
+      "source": "bin/omarchy-right-tray",
       "kind": "cli",
       "installedAt": "~/.local/bin/omarchy-right-tray",
-      "entry": "right-tray",
+      "entry": "omarchy-right-tray",
       "how": "Sets bar.rightIconScale and bar.rightSpacing in ~/.config/omarchy/shell.json; validates, backs up, reloads config."
     },
     {
-      "source": "plugins/keyboard-layout-bar-widget",
+      "source": "plugins/keyboard-layout",
       "id": "sine.keyboard-layout",
       "kind": "bar-widget",
       "clonedFrom": "omarchy.keyboard-layout",

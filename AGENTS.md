@@ -4,8 +4,8 @@ Source of truth for every custom top-bar piece on this machine.
 
 ## Rules
 
-- Edit files in `plugins/<name>/`, never the installed copies under
-  `~/.config/omarchy/plugins/`.
+- Edit files in `plugins/<name>/` (or `bin/` for the CLI), never the
+  installed copies under `~/.config/omarchy/plugins/`.
 - Apply changes with `./install.sh` (it copies sources, patches the bar copy,
   and restarts the shell once).
 - Back up `~/.config/omarchy/shell.json` before changing bar config; the CLI
@@ -18,11 +18,11 @@ Source of truth for every custom top-bar piece on this machine.
 
 | Source folder | Installed id | Kind | Installed path | What / how |
 |---|---|---|---|---|
-| `plugins/logo-launcher-bar-widget` | `sine.omarchy-logo` | bar-widget | `~/.config/omarchy/plugins/sine.omarchy-logo` | Draws glyph U+E900 with `OpticalGlyph` at `logoSize` (independent of `[bar] icon-size`) and toggles `omarchy.menu`. Replaces the stock menu button in the left layout; menu plugin stays enabled. |
-| `plugins/workspaces-glyph-bar-widget` | `sine.workspaces` | bar-widget | `~/.config/omarchy/plugins/sine.workspaces` | Clone of `omarchy.workspaces`. Focused workspace's layout glyph is drawn with `OpticalGlyph` at `glyphSize`; numbers use `numberSize`; `slotWidth`/`gap` space the slots. Left section only. |
-| `plugins/right-tray-scale-bar-engine` | `sine.bar` | bar | `~/.config/omarchy/plugins/sine.bar` | Clone of `omarchy.bar` patched by `patch-bar.py`. Right section: removes icon-slot padding, scales hosts by `rightIconScale`, real gap `rightSpacing`; hidden widgets take no room; hit areas shrink with slots. Horizontal bars only. |
-| `plugins/right-tray-cli` | — | CLI | `~/.local/bin/omarchy-right-tray` (symlink) | Sets `bar.rightIconScale` / `bar.rightSpacing` in `~/.config/omarchy/shell.json`, validates, backs up, reloads config. |
-| `plugins/keyboard-layout-bar-widget` | `sine.keyboard-layout` | bar-widget | `~/.config/omarchy/plugins/sine.keyboard-layout` | Clone of `omarchy.keyboard-layout` with a dropdown, per-widget label size/weight/tracking/offset/padding, Alt+I English ↔ last CJK, Alt+U Hiragana ↔ Katakana. Right section, first slot. Installs the fcitx5 popup theme generator as a `theme-set` hook. |
+| `plugins/logo` | `sine.omarchy-logo` | bar-widget | `~/.config/omarchy/plugins/sine.omarchy-logo` | Draws glyph U+E900 with `OpticalGlyph` at `logoSize` (independent of `[bar] icon-size`) and toggles `omarchy.menu`. Replaces the stock menu button in the left layout; menu plugin stays enabled. |
+| `plugins/workspaces` | `sine.workspaces` | bar-widget | `~/.config/omarchy/plugins/sine.workspaces` | Clone of `omarchy.workspaces`. Focused workspace's layout glyph is drawn with `OpticalGlyph` at `glyphSize`; numbers use `numberSize`; `slotWidth`/`gap` space the slots. Left section only. |
+| `plugins/right-tray` | `sine.bar` | bar | `~/.config/omarchy/plugins/sine.bar` | Clone of `omarchy.bar` patched by `patch-bar.py`. Right section: removes icon-slot padding, scales hosts by `rightIconScale`, real gap `rightSpacing`; hidden widgets take no room; hit areas shrink with slots. Horizontal bars only. |
+| `bin/omarchy-right-tray` | — | CLI | `~/.local/bin/omarchy-right-tray` (symlink) | Sets `bar.rightIconScale` / `bar.rightSpacing` in `~/.config/omarchy/shell.json`, validates, backs up, reloads config. |
+| `plugins/keyboard-layout` | `sine.keyboard-layout` | bar-widget | `~/.config/omarchy/plugins/sine.keyboard-layout` | Clone of `omarchy.keyboard-layout` with a dropdown, per-widget label size/weight/tracking/offset/padding, Alt+I English ↔ last CJK, Alt+U Hiragana ↔ Katakana. Right section, first slot. Installs the fcitx5 popup theme generator as a `theme-set` hook. |
 
 Machine-readable version: `catalog.json`.
 
@@ -83,5 +83,5 @@ omarchy-right-tray --reset
 
 ## Undo
 
-`./uninstall.sh` reverts the bar, workspace widget, logo widget, menu button,
-and right-tray keys.
+`./uninstall.sh` reverts the bar, workspace, keyboard and logo widgets, the
+menu button, and the right-tray keys.
